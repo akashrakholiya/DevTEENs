@@ -1,0 +1,22 @@
+{
+  "name": "devtinder_backend",
+  "version": "1.0.0",
+  "description": "NamasteNodeJS_Course_Project, NodeJS, ExpressJS, MongoDB",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "keywords": [
+    "NamsteNodeJS_CourseWork_Project",
+    "NodeJS",
+    "ExpressJS",
+    "MongoDB",
+    "BackEnd_Project"
+  ],
+  "author": "Akash Rakholiya GUIDED By (Akshay Saini)",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
