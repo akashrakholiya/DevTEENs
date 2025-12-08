@@ -1,32 +1,27 @@
+const {adminAuth,userAuth} = require("./middlewares/auth.js");
+
 const express = require('express')
 
 const app = express()
 
 const port = 5000
 
-app.use("/user", (req, res, next)=> {
-  // res.send("Hello USER 1....");
-  console.log("Handler 1");
-  next();
-},
-(req, res, next)=> {
-  // res.send("Hello USER 2....");
-  console.log("Handler 2");
-  next();
-},
-[(req, res, next)=> {
-  console.log("Handler 3");
-  // res.send("Hello USER 3....");
-  next();
-}],
-(req, res, next)=> {
-  // res.send("Hello USER 4....");
-  console.log("Handler 4");
-  next();
-},
-(req, res, next)=> {
-  res.send("Hello USER 5....");
-  console.log("Handler 5");
+app.use("/admin", adminAuth);
+
+app.post("/user/login", (req, res, next)=>{
+  res.send("Login successfully....!");
+});
+
+app.use("/user", userAuth, (req, res, next)=>{
+  res.send("All the USERs are Filtered !!");
+});
+
+app.get("/admin/getAllData", (req, res, next)=>{
+  res.send("All data sent to ADMIN");
+});
+
+app.get("/admin/deleteUser", (req, res, next)=>{
+  res.send("---- user is DELETED by ADMIN");
 });
 
 app.listen(port, () => {
