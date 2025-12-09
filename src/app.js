@@ -1,27 +1,32 @@
-const {adminAuth,userAuth} = require("./middlewares/auth.js");
-
 const express = require('express')
 
 const app = express()
 
 const port = 5000
 
-app.use("/admin", adminAuth);
+app.use("/", (err, req, res, next)=>{
 
-app.post("/user/login", (req, res, next)=>{
-  res.send("Login successfully....!");
+  if(err){
+    res.status(500).send("Something went wrong, FROM TOP Code!!");
+  }
+
 });
 
-app.use("/user", userAuth, (req, res, next)=>{
-  res.send("All the USERs are Filtered !!");
+app.get("/getUserData", (req, res, next)=>{
+//  try{
+      throw new Error("Self Created ERROR");
+      res.send("Self Created ERROR msg, sent to the POSTMAN");
+//  } catch(err){
+//    res.status(500).send("Something went wrong, FROM TRY-CATCH!!");
+//  }
 });
 
-app.get("/admin/getAllData", (req, res, next)=>{
-  res.send("All data sent to ADMIN");
-});
+app.use("/", (err, req, res, next)=>{
 
-app.get("/admin/deleteUser", (req, res, next)=>{
-  res.send("---- user is DELETED by ADMIN");
+  if(err){
+    res.status(500).send("Something went wrong, FROM BOTTOM Code!!");
+  }
+
 });
 
 app.listen(port, () => {
